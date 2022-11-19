@@ -34,56 +34,50 @@ Make a copy of `backend/.env.example` to `backend/.env`.
 cp backend/.env.example backend/.env
 ```
 
-[TODO - Where to get each variable, what is it for?]
+- **JWT Tokens**
+    - `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET`: To sign the respective JWT tokens. Any random string will do for each secret.
+    - `ACCESS_TOKEN_EXPIRY` and `REFRESH_TOKEN_EXPIRY`: The amount of time the respective JWT tokens are valid for from the time of generation. E.g. `10s`, `30m`, `7d`
 
-```
-# JWTs
-ACCESS_TOKEN_SECRET=
-ACCESS_TOKEN_EXPIRY=
-REFRESH_TOKEN_SECRET=
-REFRESH_TOKEN_EXPIRY=
+- **Telegram OAuth**
+    - `OAUTH_TELEGRAM_BOT_TOKEN`: Token of the bot you registered with BotFather.
 
-# Google OAuth
-OAUTH_GOOGLE_ID=
-OAUTH_GOOGLE_SECRET=
-OAUTH_GOOGLE_REDIRECT_URL=
+- **Telegram Jio Notification**
+    - `TELEGRAM_MAIN_CHAT_GROUP_ID`: Telegram chat_id of the chat that the above OAuth bot will send a notification to when a 'jio' is created. You can refer to this [StackOverflow post](https://stackoverflow.com/questions/32423837/telegram-bot-how-to-get-a-group-chat-id) on how to obtain your own chat_id or a group's chat_id.
 
-# Telegram OAuth
-OAUTH_TELEGRAM_BOT_TOKEN=
+- **Telegram Alerts** (interim way of sending logs, metric updates and alerts to the team - optional to configure if not needed)
+    - `TELEGRAM_ALERTS_BOT_TOKEN`: The bot token for the alerts bot. (You can reuse the one in `OAUTH_TELEGRAM_BOT_TOKEN` above in local dev if don't want to create a separate bot)
+    - `TELEGRAM_ALERTS_CHAT_ID`: The Telegram chat_id of the chat to send these alerts to.
 
-# Telegram Main Chat Group Id - For posts notifications
-TELEGRAM_MAIN_CHAT_GROUP_ID=
+- **Postgres Database Connection Details**
+    - `DATABASE_HOST`: Your local Postgres database URL. (You can try leaving this empty, to see if the library defaults work)
+    - `DATABASE_PORT`: The port to connect to. Should be `5432` if the default Postgres port is used.
+    - `DATABASE_USER`: Your username used to login to the Postgres database.
+    - `DATABASE_PASSWORD`: Your corresponding password used to login to the Postgres database.
+    - `DATABASE_NAME`: The database name to connect to. E.g. `climbjios-dev`
 
-# Telegram Alerts Bot (optional if alerts are not needed)
-TELEGRAM_ALERTS_BOT_TOKEN=
-TELEGRAM_ALERTS_CHAT_ID=
+- **CloudFlare Stream** (refer to [CloudFlare's Documentation](https://developers.cloudflare.com/stream/get-started/))
+    - `CLOUDFLARE_ACCOUNT_ID`: Your CloudFlare account ID.
+    - `CLOUDFLARE_STREAM_API_TOKEN`: Your CloudFlare Stream API token.
+    -  _(please ping **Ri Zhao** or **En Rong** if you require access to the dev CloudFlare credentials)_
 
-# Database
-DATABASE_HOST=
-DATABASE_PORT=
-DATABASE_USER=
-DATABASE_PASSWORD=
-DATABASE_NAME=
+- **AWS S3** (refer to [AWS's Documentation](https://aws.amazon.com/premiumsupport/knowledge-center/create-access-key/))
+    - `AWS_ACCESS_KEY_ID`: The access key ID.
+    - `AWS_SECRET_ACCESS_KEY`: The corresponding access key secret.
+    - `AWS_S3_BUCKET_NAME`: The S3 bucket name that you have pre-created on AWS console.
+    - `AWS_REGION`: The AWS region that the S3 bucket is hosted in. (We use `ap-southeast-1` which is located in Singapore)
+    - _(please ping **En Rong** if you require access to the dev S3 bucket)_
 
-# CLOUDFLARE
-CLOUDFLARE_ACCOUNT_ID=
-CLOUDFLARE_STREAM_API_TOKEN=
+- **CORS**
+    - `CORS_ORIGIN`: The CORS origin for the backend server. You can use `http://localhost:3000` for local dev.
 
-# AWS Keys for S3 bucket used in this application
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_S3_BUCKET_NAME=
-AWS_REGION=
+- **Backend Ports**
+    - `PORT`: The port that the main backend runs on. Defaults to `4000` if unspecified.
+    - `CRONJOB_PORT`: The port that the cronjob service runs on. Defaults to `4001` if unspecified.
 
-# CORS
-CORS_ORIGIN=
-
-# Port that backend runs on (optional - default 4000)
-PORT=
-
-# Port that cronjob service runs on (optional - default 4001)
-CRONJOB_PORT=
-```
+- **Google OAuth** (can be ignored for now since we deprecated Google Login in favor of users onboarding with their verified Telegram username)
+    - `OAUTH_GOOGLE_ID`: OAuth2 Client ID generated from Google Developer Console.
+    - `OAUTH_GOOGLE_SECRET`: OAuth2 Secret generated from Google Developer Console.
+    - `OAUTH_GOOGLE_REDIRECT_URL`: The URL that Google will redirect to upon successful login on Google's side. Should be `http://localhost:4000/v1/auth/google/redirect` in local dev.
 
 #### Frontend
 
@@ -103,7 +97,8 @@ cp frontend/.env.example frontend/.env
 2. In `backend` directory
    1. Run `yarn migrate` to run all database migrations
    2. Run `yarn seed` to add seed data
-   3. Run `yarn start` to start server
+   3. Run `yarn start:dev` to start the main server locally
+   4. (Optional) Run `yarn start:dev:cronjob` to start the cronjob microservice locally
 3. In `frontend` directory, run `yarn start`
 4. Setup ngrok tunneling
    1. Install ngrok and configure your ngrok auth token (instructions [here](https://dashboard.ngrok.com/get-started/setup))
