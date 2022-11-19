@@ -132,3 +132,5 @@ cp frontend/.env.example frontend/.env
 - We use [Conventional Commits](https://www.conventionalcommits.org/) specification for commit messages:
   - E.g. `feat: my commit message`.
 - Delete your branch after merging into `main`.
+
+Credits: This guidebook is heavily inspired by [TechInterviewHandbook's wiki](https://github.com/yangshun/tech-interview-handbook/wiki).
