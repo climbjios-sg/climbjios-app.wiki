@@ -28,7 +28,7 @@ You need your own Telegram Bot for the app login to work.
 
 #### Backend
 
-Make a copy of `backend/.env.example` to `backend/.env`. This is the environment config used by the ClimbJios backend server.
+Make a copy of `backend/.env.example` to `backend/.env`.
 
 ```sh
 cp backend/.env.example backend/.env
@@ -87,7 +87,7 @@ CRONJOB_PORT=
 
 #### Frontend
 
-Make a copy of `frontend/.env.example` to `frontend/.env`. This is the environment config used by the ClimbJios frontend app.
+Make a copy of `frontend/.env.example` to `frontend/.env`.
 
 ```
 cp frontend/.env.example frontend/.env
