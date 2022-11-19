@@ -92,7 +92,7 @@ cp frontend/.env.example frontend/.env
 - `VITE_TELEGRAM_OAUTH_BOT_USERNAME`: Username of the bot you registered with BotFather. E.g. `climbjios_rz_bot`.
 
 ### Run the app locally
-After setting up the environment variables above:
+After setting up the environment variables and installing the requisite dependencies:
 1. Start the Postgres server
 2. In `backend` directory
    1. Run `yarn migrate` to run all database migrations (this command creates the database if it does not yet exist)
