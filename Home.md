@@ -118,7 +118,6 @@ cp frontend/.env.example frontend/.env
 | Language          | [TypeScript](https://www.typescriptlang.org/)                      | Statically typed JavaScript                                                                             |
 | View              | [React](https://reactjs.org)                                       | Most popular UI library                                                                                 |
 | Backend Framework | [Nest.js](https://nestjs.com)                                      | A progressive Node.js framework for building efficient, reliable and scalable server-side applications. |
-| Styling           | [Tailwind CSS](https://tailwindcss.com)                            | Rapidly build modern websites without ever leaving your HTML                                            |
 | Data Fetching     | [ahooks useRequest](https://ahooks.js.org/hooks/use-request/index) | Powerful hooks library for data fetching                                                                |
 | ORM               | [TypeORM](https://typeorm.io)                                      | A Typed ORM (Object Relation Mapping) library                                                           |
 | SQL Query Builder | [Knex.js](https://knexjs.org)                                      | Build SQL queries for App logic and migrations                                                          |
