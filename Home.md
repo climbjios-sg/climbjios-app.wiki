@@ -114,7 +114,7 @@ After setting up the environment variables and installing the requisite dependen
 | View              | [React](https://reactjs.org)                                       | Most popular UI library                                                                                 |
 | Backend Framework | [Nest.js](https://nestjs.com)                                      | A progressive Node.js framework for building efficient, reliable and scalable server-side applications. |
 | Data Fetching     | [ahooks useRequest](https://ahooks.js.org/hooks/use-request/index) | Powerful hooks library for data fetching                                                                |
-| ORM               | [TypeORM](https://typeorm.io)                                      | A Typed ORM (Object Relation Mapping) library                                                           |
+| ORM               | [Objection.js](https://vincit.github.io/objection.js/)             | An SQL-friendly ORM (Object Relation Mapping) for Node.js                                                          |
 | SQL Query Builder | [Knex.js](https://knexjs.org)                                      | Build SQL queries for App logic and migrations                                                          |
 | Database          | [PostgreSQL](https://www.postgresql.org/)                          | Popular open source relational database                                                                 |
 
