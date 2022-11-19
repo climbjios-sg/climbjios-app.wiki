@@ -61,7 +61,7 @@ cp backend/.env.example backend/.env
     -  _(please ping **Ri Zhao** or **En Rong** if you require access to the dev CloudFlare credentials)_
 
 - **AWS S3** (refer to [AWS's Documentation](https://aws.amazon.com/premiumsupport/knowledge-center/create-access-key/))
-    - `AWS_ACCESS_KEY_ID`: The access key ID.
+    - `AWS_ACCESS_KEY_ID`: The access key ID (with S3 read write permissions).
     - `AWS_SECRET_ACCESS_KEY`: The corresponding access key secret.
     - `AWS_S3_BUCKET_NAME`: The S3 bucket name that you have pre-created on AWS console.
     - `AWS_REGION`: The AWS region that the S3 bucket is hosted in. (We use `ap-southeast-1` which is located in Singapore)
@@ -92,10 +92,10 @@ cp frontend/.env.example frontend/.env
 - `VITE_TELEGRAM_OAUTH_BOT_USERNAME`: Username of the bot you registered with BotFather. E.g. `climbjios_rz_bot`.
 
 ### Run the app locally
-
+After setting up the environment variables above:
 1. Start the Postgres server
 2. In `backend` directory
-   1. Run `yarn migrate` to run all database migrations
+   1. Run `yarn migrate` to run all database migrations (this command creates the database if it does not yet exist)
    2. Run `yarn seed` to add seed data
    3. Run `yarn start:dev` to start the main server locally
    4. (Optional) Run `yarn start:dev:cronjob` to start the cronjob microservice locally
