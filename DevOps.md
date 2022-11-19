@@ -26,7 +26,7 @@ We are currently hosting the backend on AWS.
         - `.env.staging` for staging
         - `.env.production` for production
 1. Run `yarn deploy:stg <num-instances>` or `yarn deploy:prod <num-instances>` to deploy the main backend with the specified number of instances behind a round robin load balancer
-    - This will create the database if it does not yet exist
+    - This will create the database if it does not yet exist and run the database migrations
 1. Run `yarn seed:stg` or `yarn seed:prod` to run the database seeds in the respective environments
 1. Run `yarn deploy:stg:cronjob 1` or `yarn deploy:prod:cronjob 1` to deploy a single instance of the cronjob microservice
 
