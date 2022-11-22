@@ -98,7 +98,8 @@ Sidenote: We are in the progress of migrating to vite (has much faster build tim
 
 ### Run the app locally
 After setting up the environment variables and installing the requisite dependencies:
-1. Start the Postgres server
+1. Start the Postgres server. 
+   - If you don't have a local Postgres instance & too lazy to download Postgres, you can try using supabase.io. Just find their connection strings and put it in the backend env variables.
 2. In `backend` directory
    1. Run `yarn migrate` to run all database migrations (this command creates the database if it does not yet exist)
    2. Run `yarn seed` to add seed data
