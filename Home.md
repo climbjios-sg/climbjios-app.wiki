@@ -78,6 +78,7 @@ cp backend/.env.example backend/.env
     - `OAUTH_GOOGLE_ID`: OAuth2 Client ID generated from Google Developer Console.
     - `OAUTH_GOOGLE_SECRET`: OAuth2 Secret generated from Google Developer Console.
     - `OAUTH_GOOGLE_REDIRECT_URL`: The URL that Google will redirect to upon successful login on Google's side. Should be `http://localhost:4000/v1/auth/google/redirect` in local dev.
+    - NOTE: Put in a placeholder value for all these for backend to run e.g. (xyz)
 
 #### Frontend
 
