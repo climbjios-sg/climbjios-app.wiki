@@ -87,11 +87,7 @@ Make a copy of `frontend/.env.example` to `frontend/.env`.
 ```
 cp frontend/.env.example frontend/.env
 ```
-- `REACT_APP_HOST_API_KEY`: Host key of backend. Should be `http://localhost:4000` in local dev.
-- `REACT_APP_DEBUG`: Will show debug messages only if true. Should be set `true` in local dev.
-- `REACT_APP_TELEGRAM_OAUTH_BOT_USERNAME`: Username of the bot you registered with BotFather. E.g. `climbjios_rz_bot`.
 
-Sidenote: We are in the progress of migrating to vite (has much faster build times), [#235](https://github.com/climbjios-sg/climbjios-app/pull/235). When that PR is merged, please use the VITE prefixes instead.
 - `VITE_HOST_API_KEY`: Host key of backend. Should be `http://localhost:4000` in local dev.
 - `VITE_DEBUG`: Will show debug messages only if true. Should be set `true` in local dev.
 - `VITE_TELEGRAM_OAUTH_BOT_USERNAME`: Username of the bot you registered with BotFather. E.g. `climbjios_rz_bot`.
