@@ -130,4 +130,8 @@ After setting up the environment variables and installing the requisite dependen
   - E.g. `feat: my commit message`.
 - Delete your branch after merging into `main`.
 
+## References
+- [Climbjios Kanban board](https://github.com/orgs/climbjios-sg/projects/1)
+
+
 Credits: This guidebook is heavily inspired by [TechInterviewHandbook's wiki](https://github.com/yangshun/tech-interview-handbook/wiki).
