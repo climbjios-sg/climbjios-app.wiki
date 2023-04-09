@@ -3,7 +3,7 @@
 ### Install Yarn
 
 Install [Yarn](https://yarnpkg.com/) as the package manager. All npm commands should be using yarn and not npm.
-You probably have the latest 3.x.x version of Yarn. Switch to Yarn 1 using `yarn set version 1.x`
+You probably have the latest 3.x.x version of Yarn. Switch to Yarn 1 using `yarn set version 1.x` (necessary as using different Yarn pkg version will completely change the yarn.lock file).
 
 After installing Yarn
 
